@@ -1,0 +1,32 @@
+{
+  "schema": "judiciary-public-evidence-v1",
+  "disclosure": "sanitized-public-testnet-summary",
+  "network": {
+    "name": "GenLayer Testnet Clarke",
+    "chainId": 4221,
+    "rpc": "https://rpc.clarke.genlayer.com/",
+    "registryVersion": "v3",
+    "registryAddress": "0x1d9fde2c54d7ee167fa15b2a46078c5ed015130a"
+  },
+  "mandateSnapshot": {
+    "tenantId": "clarke-e6-fixture-v1",
+    "mandateId": "clarke-e6-mandate-v0",
+    "status": "ACTIVE",
+    "version": 2,
+    "outboxEntries": 5,
+    "decisions": 5,
+    "auditTrailEntries": 12
+  },
+  "freshness": {
+    "verificationStatus": "finalized",
+    "maxLag": 12,
+    "pinnedBlock": "0x117a74",
+    "pinnedLag": 10,
+    "liveCheckBlock": "0x117a7e",
+    "liveLag": 0
+  },
+  "notes": [
+    "Read-only snapshot verified via https://judiciary.dev public beta.",
+    "No private keys, wallet signatures, council addresses, or pending v4/EvalV2 addresses are included."
+  ]
+}
