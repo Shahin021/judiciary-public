@@ -1,0 +1,13 @@
+{
+  "name": "judiciary-clarke-read-example",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Standalone read-only GenLayer Testnet Clarke Mandate Registry v3 verification example",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "genlayer-js": "2.1.0"
+  }
+}

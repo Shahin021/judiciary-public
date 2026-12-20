@@ -45,17 +45,47 @@ flowchart LR
 | [docs/TEST_SUMMARIES.md](docs/TEST_SUMMARIES.md) | Selected non-sensitive verification and test summaries |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Public development roadmap |
 | [evidence/clarke-v3-read-only-summary.json](evidence/clarke-v3-read-only-summary.json) | Sanitized read-only Clarke v3 snapshot metadata |
-| [examples/read-clarke-mandate.mjs](examples/read-clarke-mandate.mjs) | Standalone finalized Clarke mandate reader and renewal check |
+| [examples/read-clarke-mandate.mjs](examples/read-clarke-mandate.mjs) | Dependency-free finalized Clarke mandate reader and renewal check |
+| [examples/verify-clarke-mandate-advanced.mjs](examples/verify-clarke-mandate-advanced.mjs) | Advanced finalized `gen_call` verifier with genesis/`AddressManager`/`deploymentId` checks and 13-check calldata reconciliation |
+| [examples/package.json](examples/package.json) | Public dependency (`genlayer-js` `2.1.0`) used only by the advanced verifier |
 
-## Quick Read-Only Example
+## Quick Read-Only Examples
 
-With Node.js 18+ installed (no wallet, API key, or private SDK required):
+Two standalone read-only verifiers are provided for GenLayer Testnet Clarke (Chain ID `4221`). Neither requires a wallet, API key, private SDK, or transaction.
+
+### Option 1: Dependency-Free Reader (Recommended Quick Check)
+
+With Node.js 18+ installed (zero packages to install):
 
 ```bash
 node examples/read-clarke-mandate.mjs
 ```
 
-The script reads `get_mandate`, `get_runtime` and `get_outbox_length` through Clarke's `gen_call` at one pinned block with `status: "finalized"`. It checks the tenant, mandate ID and version across both records, then reports the state, dates, spending limits and semantic review setting. It also checks the December 19 renewal's stored consensus status on the rollup. No installation or transaction is needed.
+Reads `get_mandate`, `get_runtime`, and `get_outbox_length` through Clarke's `gen_call` at one pinned block with `status: "finalized"`. Checks the tenant, mandate ID, and version across both records, reports state, dates, spending limits, and semantic review setting, and checks the December 19 renewal's stored consensus status on the rollup.
+
+### Option 2: Advanced Finality & Calldata Reconciliation Verifier
+
+With Node.js 18+ and the public `genlayer-js` `2.1.0` package (`--legacy-peer-deps` skips unrelated optional peer packages declared upstream by `genlayer-js`):
+
+```bash
+npm --prefix examples install --legacy-peer-deps
+node examples/verify-clarke-mandate-advanced.mjs
+```
+
+Reuses the dual-freshness (`maxLag = 12`) reader methodology from `https://judiciary.dev`:
+- Validates chain ID (`4221`), genesis hash SHA-256 fingerprint, `AddressManager` identity, contract version, and `deploymentId` before and after reads.
+- Runs sequential finalized `gen_call` reads (`version`, `get_deployment`, `get_state`, `get_mandate`, `get_runtime`, `get_outbox_length`) at a pinned block verified against an independent rollup reference.
+- Independently verifies consensus finality via `gen_getTransactionReceipt` (`status: 7`, `Finalized`, `FinishedWithReturn`, revealed validator votes).
+- Decodes the `renew` transaction calldata (RLP + `genlayer-js`) and verifies all **13 reconciliation checks** against live mandate state, failing explicitly with exit code `1` on any mismatch or error (never substituting cached or hardcoded data).
+
+| Capability | `read-clarke-mandate.mjs` | `verify-clarke-mandate-advanced.mjs` |
+| --- | :---: | :---: |
+| Zero npm install required | ✓ | — |
+| Finalized `gen_call` mandate read | ✓ | ✓ |
+| Rollup consensus finality check | ✓ | ✓ |
+| Genesis fingerprint & `AddressManager` checks | — | ✓ |
+| Dual-freshness (`maxLag = 12`) check | ✓ | ✓ |
+| 13-check `renew` calldata reconciliation | — | ✓ |
 
 [Compare the recorded output](evidence/clarke-v3-read-only-summary.json) with a fresh run or open [Integrations](https://judiciary.dev/#/app/integrations) and click **Read verified mandate**. Block heights and later state may differ. [Verification details](docs/DEPLOYMENTS_AND_VERIFICATION.md)
 
