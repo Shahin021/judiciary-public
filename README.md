@@ -45,7 +45,7 @@ flowchart LR
 | [docs/TEST_SUMMARIES.md](docs/TEST_SUMMARIES.md) | Selected non-sensitive verification and test summaries |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Public development roadmap |
 | [evidence/clarke-v3-read-only-summary.json](evidence/clarke-v3-read-only-summary.json) | Sanitized read-only Clarke v3 snapshot metadata |
-| [examples/read-clarke-mandate.mjs](examples/read-clarke-mandate.mjs) | Minimal standalone Node.js read-only JSON-RPC connectivity example |
+| [examples/read-clarke-mandate.mjs](examples/read-clarke-mandate.mjs) | Standalone finalized Clarke mandate reader and renewal check |
 
 ## Quick Read-Only Example
 
@@ -55,7 +55,9 @@ With Node.js 18+ installed (no wallet, API key, or private SDK required):
 node examples/read-clarke-mandate.mjs
 ```
 
-This checks live block height and contract code presence for the public Clarke Registry v3 deployment (`0x1d9fde2c54d7ee167fa15b2a46078c5ed015130a`) on `https://rpc.clarke.genlayer.com/` without sending transactions or probing any local services.
+The script reads `get_mandate`, `get_runtime` and `get_outbox_length` through Clarke's `gen_call` at one pinned block with `status: "finalized"`. It checks the tenant, mandate ID and version across both records, then reports the state, dates, spending limits and semantic review setting. It also checks the December 19 renewal's stored consensus status on the rollup. No installation or transaction is needed.
+
+[Compare the recorded output](evidence/clarke-v3-read-only-summary.json) with a fresh run or open [Integrations](https://judiciary.dev/#/app/integrations) and click **Read verified mandate**. Block heights and later state may differ. [Verification details](docs/DEPLOYMENTS_AND_VERIFICATION.md)
 
 ## Ownership & Licensing
 

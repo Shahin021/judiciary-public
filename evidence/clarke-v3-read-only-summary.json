@@ -1,32 +1,29 @@
 {
-  "schema": "judiciary-public-evidence-v1",
-  "disclosure": "sanitized-public-testnet-summary",
-  "network": {
-    "name": "GenLayer Testnet Clarke",
-    "chainId": 4221,
-    "rpc": "https://rpc.clarke.genlayer.com/",
-    "registryVersion": "v3",
-    "registryAddress": "0x1d9fde2c54d7ee167fa15b2a46078c5ed015130a"
-  },
-  "mandateSnapshot": {
-    "tenantId": "clarke-e6-fixture-v1",
-    "mandateId": "clarke-e6-mandate-v0",
-    "status": "ACTIVE",
-    "version": 2,
-    "outboxEntries": 5,
-    "decisions": 5,
-    "auditTrailEntries": 12
+  "checkedAt": "2026-12-20T07:43:06.273Z",
+  "chainId": 4221,
+  "registry": "0x1d9fde2c54d7ee167fa15b2a46078c5ed015130a",
+  "renewalCheck": {
+    "txId": "0x256e89f18056b238190fc88b3bd2e36b01264da04360fa4d8ec102b649956b7d",
+    "storedStatus": 7
   },
   "freshness": {
-    "verificationStatus": "finalized",
-    "maxLag": 12,
-    "pinnedBlock": "0x117a74",
-    "pinnedLag": 10,
-    "liveCheckBlock": "0x117a7e",
+    "pin": "0x11aa0e",
+    "live": "0x11aa0f",
+    "head": "0x11aa0f",
+    "pinnedLag": 1,
     "liveLag": 0
   },
-  "notes": [
-    "Read-only snapshot verified via https://judiciary.dev public beta.",
-    "No private keys, wallet signatures, council addresses, or pending v4/EvalV2 addresses are included."
-  ]
+  "requestedState": "finalized",
+  "tenant": "clarke-e6-fixture-v1",
+  "mandate": "clarke-e6-mandate-v0",
+  "state": "ACTIVE",
+  "version": 3,
+  "validFrom": "2026-12-18T18:52:41Z",
+  "validUntil": "2027-03-25T18:52:41Z",
+  "limits": {
+    "cumulative_max": 5000,
+    "per_decision_max": 1000
+  },
+  "semanticReview": true,
+  "outbox": 6
 }

@@ -8,24 +8,18 @@ This document lists only **public, verified testnet contract information** appro
 | --- | --- | :---: | --- | --- | :---: |
 | **GenLayer Testnet Clarke** | Mandate Registry v3 | `4221` | `https://rpc.clarke.genlayer.com/` | `0x1d9fde2c54d7ee167fa15b2a46078c5ed015130a` | **Verified (read-only)** |
 
-## Sanitized Mandate Snapshot Summary
+## Reproduce the finalized mandate read
 
-From the live read-only check performed via the public beta interface (`https://judiciary.dev`):
+Run `node examples/read-clarke-mandate.mjs` with Node.js 18+ from the repository root. No package installation, wallet or API key is required.
 
-| Field | Value |
-| --- | --- |
-| Tenant ID | `clarke-e6-fixture-v1` |
-| Mandate ID | `clarke-e6-mandate-v0` |
-| Status | `ACTIVE` |
-| Mandate Version | `2` |
-| Outbox Entries | `5` |
-| Decisions Recorded | `5` |
-| Audit Trail Entries | `12` |
-| Pinned Block | `0x117a74` (lag `10 / 12`) |
-| Live Freshness Check Block | `0x117a7e` (lag `0 / 12`) |
-| Verification Result | `Finalized` (dual-freshness check passed) |
+1. The reader checks chain ID 4221 at both RPCs and pins the Clarke synced block.
+2. It requests finalized state from Registry v3 via `gen_call` for `get_mandate`, `get_runtime` and `get_outbox_length`. The first two calls use tenant `clarke-e6-fixture-v1` and mandate `clarke-e6-mandate-v0`. The outbox count is registry-wide.
+3. At the same block, it independently checks the December 19 renewal on https://rpc.testnet-chain.genlayer.com via Clarke ConsensusData's `getTransactionLifecycle`. It requires stored status 7 (Finalized) for the transaction ID in the output.
+4. Both the pinned and live Clarke heights must be within 12 blocks of the rollup head. These checks measure freshness. The state read relies on the RPC honoring finalized semantics. The renewal check covers that specific transaction, not subsequent changes.
 
-Machine-readable sanitized copy: [evidence/clarke-v3-read-only-summary.json](../evidence/clarke-v3-read-only-summary.json).
+The [December 20 snapshot](../evidence/clarke-v3-read-only-summary.json) shows ACTIVE, version 3, valid until 2027-03-25T18:52:41Z, limits of 1,000 per decision and 5,000 cumulative, semantic review enabled and six outbox entries. Check the validity window separately from the stored state. Earlier demo recordings show version 2 before renewal.
+
+The script exits nonzero on RPC errors, stale data, a mismatched identity or version, or an unconfirmed renewal. If a public endpoint is unavailable or rate-limited, retry later. The script never substitutes the saved snapshot for live results.
 
 ## Pending / Not Yet Publicly Exposed
 

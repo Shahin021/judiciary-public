@@ -14,6 +14,10 @@ This page summarizes key public verification results without publishing full int
 
 ## 2. GenLayer Testnet Clarke Read-Only Integration
 
+The December 20 [standalone reader run](../evidence/clarke-v3-read-only-summary.json) returned ACTIVE, version 3, six outbox entries and stored renewal status 7. Pinned lag was one block and live lag was zero. Separate simulated tests rejected mismatched identity, stale height, an accepted-only renewal and a failed mandate call.
+
+### Earlier web beta checks before renewal
+
 | Check | Result | Notes |
 | --- | :---: | --- |
 | Finalized mandate read (`clarke-e6-mandate-v0`) | Passed (`Finalized`) | Returns `ACTIVE`, Version `2`, `5` decisions, `5` outbox entries, `12` audit entries |
